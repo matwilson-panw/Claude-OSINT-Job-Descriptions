@@ -1,5 +1,3 @@
-![claude-osint banner](assets/banner.png)
-
 # claude-osint — job-posting & org-recon fork
 
 Claude skills for authorized external recon. Give it a company name and it finds the careers page, identifies the ATS (Lever · Greenhouse · AshbyHQ · Workable), and infers the company's tech stack from its job postings.
