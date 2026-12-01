@@ -42,14 +42,6 @@ PY
   if [ $? -eq 0 ]; then pass "$skill"; else bad "$skill frontmatter"; fi
 done
 
-# 2. sync-skill-content.sh --check runs cleanly (no-op without docs/full-skills/).
-echo "[2] sync-skill-content.sh --check"
-if ./scripts/sync-skill-content.sh --check >/dev/null 2>&1; then
-  pass "sync --check exited 0"
-else
-  bad "sync --check failed"
-fi
-
 echo
 if [ "$fail" -eq 0 ]; then echo "==> PASS"; else echo "==> FAIL"; fi
 exit "$fail"

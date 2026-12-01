@@ -24,15 +24,6 @@ Core recon pair:
 Organization-grade depth:
 
 - [ ] `org-attack-surface`
-- [ ] `email-domain-security`
-- [ ] `exposure-risk-quantification`
-- [ ] `continuous-exposure-monitoring`
-- [ ] `cloud-saas-exposure`
-- [ ] `identity-provider-recon`
-
-Orchestration:
-
-- [ ] `osint-autopilot`
 
 Other:
 
@@ -47,9 +38,8 @@ Other:
 
 - [ ] My change is OSINT-only (no active exploitation, post-exploit, malware tradecraft).
 - [ ] No client/engagement identifiers in the diff (`scripts/scan_identifiers.py` passes; the CI leak-guard enforces this).
-- [ ] Skill/doc counts are consistent if I added/removed a skill (`scripts/check_doc_counts.py` passes).
 - [ ] I updated `CHANGELOG.md` under `[Unreleased]`.
-- [ ] I updated the README's "What's in the box" tables (if I added a section).
+- [ ] I updated the README skills table (if I added a skill).
 - [ ] I added trigger phrases to the YAML frontmatter (if I added a new triggerable concept).
 - [ ] I added a self-test prompt to `tests/smoke-test-prompts.md` (if I added a new capability).
 - [ ] Severity / detectability / confidence tags are consistent with existing rubrics.

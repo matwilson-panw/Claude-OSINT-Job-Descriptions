@@ -9,15 +9,13 @@ triggers:
   - validate claude-osint
   - smoke test claude-osint
   - validate SKILL.md frontmatter
-  - sync skill content
 ---
 
 # Run: claude-osint
 
 `claude-osint` is **not an app** — it's a Claude *skills package*: a set of
-`SKILL.md` files under `skills/` (the core pair is `osint-methodology` and
-`job-posting-techstack`, plus the six org-grade depth skills and the
-`osint-autopilot` wrapper). There is no GUI, server, or TUI. "Running it" means
+`SKILL.md` files under `skills/` (`osint-methodology`, `job-posting-techstack`
+and `org-attack-surface`). There is no GUI, server, or TUI. "Running it" means
 the SKILL.md frontmatter parses and is complete (that's what Claude loads).
 
 > This fork removed the upstream `offensive-osint` skill and its helper scripts
@@ -44,16 +42,7 @@ From the repo root:
 .claude/skills/run-claude-osint/smoke.sh           # exits 0 on pass
 ```
 
-It runs two checks and prints a `==> PASS` / `==> FAIL` line (exit 0 / 1):
-
-1. Every `skills/*/SKILL.md` has valid YAML frontmatter with `name`/`description`/`version`/`triggers`/`sources` and ≥5 triggers.
-2. `sync-skill-content.sh --check` exits 0.
-
-Also run the doc-count consistency check:
-
-```bash
-python3 scripts/check_doc_counts.py
-```
+It checks that every `skills/*/SKILL.md` has valid YAML frontmatter with `name`/`description`/`version`/`triggers`/`sources` and ≥5 triggers, and prints a `==> PASS` / `==> FAIL` line (exit 0 / 1).
 
 ## Run individual pieces
 
@@ -81,12 +70,6 @@ for every web lookup.
 
 ## Gotchas
 
-- **`sync-skill-content.sh` is a no-op in a fresh clone.** It would copy
-  `osint-methodology` from `docs/full-skills/`, which **is not in the repo** —
-  the script prints "⚠ Source missing … Skipping" and exits 0. The
-  `skills/*/SKILL.md` files are already the full content, so you do **not**
-  need to run sync after cloning. If the script isn't executable in your
-  checkout, run it with `bash scripts/sync-skill-content.sh --check`.
 - **No screenshot / no window** — this repo has no visual surface. "See it run"
   means the `smoke.sh` PASS output, not a GUI.
 
@@ -94,6 +77,4 @@ for every web lookup.
 
 | Symptom | Fix |
 |---|---|
-| `ModuleNotFoundError: No module named 'yaml'` in check [1] | `pip install pyyaml` (only the frontmatter check needs it). |
-| `sync --check failed` with "permission denied" | The script lacks the exec bit: `chmod +x scripts/sync-skill-content.sh` or run it via `bash`. |
-| `sync --check` shows "Source missing" | Expected — see Gotchas. Not a failure; exit code is 0. |
+| `ModuleNotFoundError: No module named 'yaml'` | `pip install pyyaml` (only the frontmatter check needs it). |

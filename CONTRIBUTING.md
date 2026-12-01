@@ -32,7 +32,7 @@ Thanks for considering a contribution. These skills are battle-tested but always
 3. **Make your changes:**
    - Edit the relevant `SKILL.md` file in `skills/<skill-name>/SKILL.md`.
    - Update `CHANGELOG.md` under an `[Unreleased]` heading at the top.
-   - If you're adding a new section, also update the README's "What's in the box" tables.
+   - If you're adding a new section, also update the README's skills table.
    - If you're adding a new triggerable concept, add a trigger phrase to the YAML frontmatter.
 4. **Run the smoke tests** locally:
    - Install the modified skill in Claude Code or attach to a Claude.ai project.

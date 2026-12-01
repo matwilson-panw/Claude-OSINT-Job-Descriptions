@@ -9,6 +9,13 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Removed — remaining skills and tooling (this fork)
+
+- Removed the skills `email-domain-security`, `identity-provider-recon`, `continuous-exposure-monitoring`, `cloud-saas-exposure`, `exposure-risk-quantification` and `osint-autopilot`. The repo now ships `osint-methodology`, `org-attack-surface` and `job-posting-techstack`.
+- Removed the `osint-autopilot` findings-engine tests and fixtures and the `findings-eval.yml` workflow.
+- Removed `scripts/check_doc_counts.py` and its `doc-count-check.yml` workflow, and the no-op `scripts/sync-skill-content.sh`.
+- Removed `.github/FUNDING.yml`, the `assets/sponsors/` logos and the README sponsor block.
+
 ### Removed — `offensive-osint` (this fork)
 
 - Removed the `offensive-osint` skill (v2.2, ~4,700 lines) from this fork, including `skills/offensive-osint/scripts/secret_scan.py` and `h1_reference.py`. Upstream remains at <https://github.com/elementalsouls/Claude-OSINT>; remaining `offensive-osint` § references inside other skills point there.
@@ -19,7 +26,7 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - New standalone skill extracted from `offensive-osint` §42 (Job Posting Tech-Stack Analysis: Lever · Greenhouse · AshbyHQ · Workable, plus LinkedIn, Indeed, Glassdoor, Wellfound, BuiltIn, careers pages).
 - **Careers-page discovery from a company name:** Wikidata SPARQL (`P856`) domain resolution with search fallback and confirmation; careers paths + `robots.txt`/sitemap; careers-only common-prefix sweep (HTTP-based, no DNS tool); search dorks; Wayback CDX fallback; ATS identification and slug rules; ATS JSON endpoints (Greenhouse, Lever, Ashby verified; Workable unverified) with response-size discipline.
 - **`secure_fetch` required:** every web lookup must use the `secure_fetch` MCP tools (`mcp__mcp-gateway__secure_fetch__fetch` / `__search`); no `curl`/`dig`/`WebFetch`/`WebSearch`. Fetched content is treated as untrusted data.
-- The "core pair" is now `osint-methodology` + `job-posting-techstack`; library counts are unchanged (9 skill directories, 8-skill library).
+- The "core pair" is now `osint-methodology` + `job-posting-techstack`; (library counts changed again by the later skill removals below).
 
 ### Changed
 
