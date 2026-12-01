@@ -225,28 +225,6 @@ All eight skills include a soft scope-check when you ask Claude to act against a
 
 ---
 
-## Sponsors
-
-<p align="center">
-  <a href="https://www.apismart.ai/"><picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/sponsors/apismart-dark.png">
-    <img alt="ApiSmart" src="assets/sponsors/apismart-light.png" width="210">
-  </picture></a>
-</p>
-
-**[ApiSmart](https://www.apismart.ai/)** unifies leading LLM, image, and video models through one OpenAI-compatible API. Use one key to switch models, simplify billing, and improve reliability with automatic failover.
-
-<p align="center">
-  <a href="https://threatwatch360.com"><picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/sponsors/tw360-dark.svg">
-    <img alt="ThreatWatch360" src="assets/sponsors/tw360-light.svg" width="430">
-  </picture></a>
-</p>
-
-**[ThreatWatch360](https://threatwatch360.com)** is an AI-powered offensive-security platform: continuous Attack Surface Management, AI-assisted penetration testing, brand protection, dark-web monitoring, and Cyber Threat Intelligence in one platform. Validated findings with proof-of-concept and business-impact prioritization — signal over alert fatigue.
-
----
-
 ## About
 
 Operational tradecraft accumulated across external attack-surface engagements, codified into Claude skills. Engagement-platform agnostic - slot into any ASM / ticketing / asset-graph platform you already use, or none.
