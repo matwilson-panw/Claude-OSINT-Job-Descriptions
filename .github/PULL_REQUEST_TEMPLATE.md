@@ -19,7 +19,7 @@ Brief summary of what this PR changes.
 Core recon pair:
 
 - [ ] `osint-methodology`
-- [ ] `offensive-osint`
+- [ ] `job-posting-techstack`
 
 Organization-grade depth:
 
@@ -41,7 +41,7 @@ Other:
 ## Affected sections (if applicable)
 
 - methodology §____
-- arsenal §____
+- job-posting-techstack §____
 
 ## Checklist
 

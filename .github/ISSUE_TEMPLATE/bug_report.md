@@ -9,7 +9,7 @@ assignees: ''
 ## Skill version
 
 - [ ] `osint-methodology` v____
-- [ ] `offensive-osint` v____
+- [ ] `job-posting-techstack` v____
 
 ## Claude surface
 

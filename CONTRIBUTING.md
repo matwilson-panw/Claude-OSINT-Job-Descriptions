@@ -1,4 +1,6 @@
-# Contributing to Claude-OSINT
+# Contributing to Claude-OSINT-Job-Descriptions
+
+> This fork removed the upstream `offensive-osint` skill. Contributions to that content (fingerprints, secret patterns, dorks, wordlists) belong in the upstream project: <https://github.com/elementalsouls/Claude-OSINT>.
 
 Thanks for considering a contribution. These skills are battle-tested but always improvable. Below is what's most welcome and how to submit changes.
 
@@ -6,13 +8,12 @@ Thanks for considering a contribution. These skills are battle-tested but always
 
 | Priority | Type | Examples |
 |---|---|---|
-| **HIGH** | Vendor product fingerprints we missed | `Cisco Meraki`, `Palo Alto Prisma`, `Zscaler`, `Cato Networks`, `Cloudflare One`, `Tailscale Funnel`, `VPN appliances` |
-| **HIGH** | Modern secret patterns | New API key formats from any service (Linear, Loops, Resend, Anthropic Workspace, Vercel deployment tokens, etc.) |
+| **HIGH** | Additional ATS / job-board coverage for `job-posting-techstack` | Teamtailor, Recruitee, SmartRecruiters, BambooHR, Rippling, Workday — URL patterns + public JSON endpoints, verified through `secure_fetch` |
+| **HIGH** | Careers-page discovery improvements | Better domain-resolution heuristics, additional careers path/subdomain patterns, non-English careers paths |
 | **HIGH** | Real-world examples for `examples/` | End-to-end engagement walk-throughs (anonymized) |
 | **HIGH** | Bug reports | Prompts that don't trigger the right skill section, or trigger the wrong one |
-| MEDIUM | Sector-specific deep dives | Healthcare practitioners, finance practitioners, ICS specialists know their domain better than the starter notes in §47 |
-| MEDIUM | Wordlist refreshes | New paths discovered in the wild |
-| MEDIUM | Tooling install one-liners | When new tools mature |
+| MEDIUM | Tech-stack extraction heuristics | New vendor/product names, category mappings, codename patterns to look for in postings |
+| MEDIUM | Endpoint verification | Re-testing the ATS JSON endpoints and noting size/behavior changes |
 | LOW | Translations | Non-English versions for international red-team teams |
 | LOW | Typo / formatting fixes | Always welcome |
 
@@ -27,7 +28,7 @@ Thanks for considering a contribution. These skills are battle-tested but always
 ## How to submit changes
 
 1. **Fork** the repo on GitHub.
-2. **Create a feature branch:** `git checkout -b feat/add-vendor-fingerprint-zscaler`
+2. **Create a feature branch:** `git checkout -b feat/add-ats-teamtailor`
 3. **Make your changes:**
    - Edit the relevant `SKILL.md` file in `skills/<skill-name>/SKILL.md`.
    - Update `CHANGELOG.md` under an `[Unreleased]` heading at the top.
@@ -40,7 +41,7 @@ Thanks for considering a contribution. These skills are battle-tested but always
 5. **Commit with a clear message:**
    - Format: `<type>(<scope>): <subject>`
    - Types: `feat`, `fix`, `docs`, `style`, `refactor`, `test`, `chore`
-   - Examples: `feat(arsenal): add Zscaler vendor fingerprint to §16.16`, `fix(methodology): correct EPSS threshold tier in §28.2`, `docs(readme): update coverage table for v2.2`
+   - Examples: `feat(job-posting-techstack): add Teamtailor ATS endpoint`, `fix(methodology): correct EPSS threshold tier in §28.2`, `docs(readme): update coverage table for v2.2`
 6. **Push and open a PR** with:
    - Clear description of what changed and why.
    - Reference any related issues.
@@ -76,7 +77,7 @@ If you have OSINT experience, please review open PRs. Specifically:
 - **Vendor fingerprint accuracy** — confirm the path / fingerprint pattern works against a real (authorized) target.
 - **Severity assignment** — does the proposed severity match the §9 rubric and §40 worked examples?
 - **Detectability tag** — accurate? Conservative?
-- **Cross-skill consistency** — does a methodology change have a corresponding arsenal reference and vice versa?
+- **Cross-skill consistency** — does a methodology change have a corresponding change in the skill that depends on it (e.g. `job-posting-techstack`) and vice versa?
 
 ## Leak guard (client/engagement identifiers)
 

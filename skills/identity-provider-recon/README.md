@@ -1,5 +1,7 @@
 # `identity-provider-recon` skill
 
+> **Fork note:** `offensive-osint` is not part of this fork. Any `§` reference to it points to the upstream project (https://github.com/elementalsouls/Claude-OSINT, v2.2). Where a recipe from it would be needed, use equivalent methods only through the allowed tools (web lookups go through the `secure_fetch` MCP tools).
+
 Tenant, federation, and user-enumeration-oracle mapping for an organization's identity fabric —
 enumeration and fingerprint only, never credential submission.
 
@@ -9,7 +11,7 @@ enumeration and fingerprint only, never credential submission.
 | Version | 1.0 |
 | Lines | ~965 |
 | Top-level sections | 18 |
-| Companion skills | [`osint-methodology`](../osint-methodology/) (§6.2 detectability tagging, §11 identity-fabric pointer), [`offensive-osint`](../offensive-osint/) (§22 Identity Fabric — the concrete endpoint reference this skill builds a workflow on top of) |
+| Companion skills | [`osint-methodology`](../osint-methodology/) (§6.2 detectability tagging, §11 identity-fabric pointer), `offensive-osint` (upstream, not included in this fork) (§22 Identity Fabric — the concrete endpoint reference this skill builds a workflow on top of) |
 
 ## When this skill triggers
 

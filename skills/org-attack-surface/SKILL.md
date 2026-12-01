@@ -73,8 +73,10 @@ triggers:
 
 # Org Attack Surface — Corporate-Family Footprint Mapping
 
+> **Fork note:** `offensive-osint` is not part of this fork. Any `§` reference to it points to the upstream project (https://github.com/elementalsouls/Claude-OSINT, v2.2). Where a recipe from it would be needed, use equivalent methods only through the allowed tools (web lookups go through the `secure_fetch` MCP tools).
+
 > Companion skills: [`osint-methodology`](../osint-methodology/) (the "how to think" 5-stage recon
-> pipeline this plugs into) and [`offensive-osint`](../offensive-osint/) (the per-host arsenal you run
+> pipeline this plugs into) and `offensive-osint` (upstream, not included in this fork) (the per-host arsenal you run
 > once this skill hands you owned domains/netblocks — see its §14 Public Records and §28 Infrastructure
 > OSINT for the tool directory this skill deepens rather than duplicates). This skill answers a
 > different, upstream question: **not** "what does `acme.com` expose", but "what does **Acme

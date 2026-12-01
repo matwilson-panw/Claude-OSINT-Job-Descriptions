@@ -1,5 +1,7 @@
 # `email-domain-security` skill
 
+> **Fork note:** `offensive-osint` is not part of this fork. Any `§` reference to it points to the upstream project (https://github.com/elementalsouls/Claude-OSINT, v2.2). Where a recipe from it would be needed, use equivalent methods only through the allowed tools (web lookups go through the `secure_fetch` MCP tools).
+
 The "how to reason about it" companion to `offensive-osint` §16.14: a rigorous, defensible email-spoofability verdict and SPF supply-chain risk analysis, computed entirely from published DNS.
 
 | Field | Value |
@@ -8,7 +10,7 @@ The "how to reason about it" companion to `offensive-osint` §16.14: a rigorous,
 | Version | 1.0 |
 | Lines | ~590 |
 | Top-level sections | 17 (§0–§16) |
-| Companion skills | [`offensive-osint`](../offensive-osint/) §16.14 (record-fetch recipes), [`osint-methodology`](../osint-methodology/) (confidence levels, output format, severity rubric) |
+| Companion skills | `offensive-osint` (upstream, not included in this fork) §16.14 (record-fetch recipes), [`osint-methodology`](../osint-methodology/) (confidence levels, output format, severity rubric) |
 
 ## Why this skill exists
 

@@ -1,6 +1,6 @@
 ---
 name: Feature request
-about: Propose a new section, technique, vendor fingerprint, or capability for either skill
+about: Propose a new section, technique, ATS endpoint, or capability
 title: '[FEAT] '
 labels: enhancement
 assignees: ''
@@ -9,7 +9,7 @@ assignees: ''
 ## Which skill?
 
 - [ ] `osint-methodology`
-- [ ] `offensive-osint`
+- [ ] `job-posting-techstack`
 - [ ] Both / cross-cutting
 
 ## Proposed section / capability

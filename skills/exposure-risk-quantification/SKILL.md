@@ -53,6 +53,8 @@ triggers:
 
 # Exposure Risk Quantification — FAIR Scoring, $-Loss, and the Board Deliverable
 
+> **Fork note:** `offensive-osint` is not part of this fork. Any `§` reference to it points to the upstream project (https://github.com/elementalsouls/Claude-OSINT, v2.2). Where a recipe from it would be needed, use equivalent methods only through the allowed tools (web lookups go through the `secure_fetch` MCP tools).
+
 > Companion skill: `osint-methodology` (the "how to think" recon skill — see its §9 severity
 > rubric and §16 client deliverable templates). This skill is the "how to quantify and
 > present" layer on top of a finished recon pass: it takes findings the methodology skill's

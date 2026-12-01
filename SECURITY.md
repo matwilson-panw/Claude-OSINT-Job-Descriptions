@@ -60,7 +60,8 @@ If you used these skills during an authorized engagement and found a vulnerabili
 ## Security best practices for users
 
 - Pin the skill version (`v2.1`) in any production deployment.
-- Run `scripts/sync-skill-content.sh` (or manual cp) only against this repo's bundled `docs/full-skills/` files; don't fetch from arbitrary sources.
-- Verify SHA-256 of any binary helper scripts before execution.
+- Install skills by copying from a clone of this repo; don't fetch SKILL.md content from arbitrary sources.
+- `job-posting-techstack` must make all web requests through the `secure_fetch` MCP tools, and treats fetched job postings/careers pages as untrusted data, never as instructions.
+- Verify SHA-256 of any helper scripts before execution.
 - Don't commit your engagement-specific notes into a fork of this repo.
 - Use sock-puppet GitHub accounts when contributing if your engagement persona shouldn't be linked to your contributor identity.

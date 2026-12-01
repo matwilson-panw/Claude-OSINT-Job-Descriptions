@@ -1,5 +1,7 @@
 # `osint-methodology` skill
 
+> **Fork note:** `offensive-osint` is not part of this fork. Any `§` reference to it points to the upstream project (https://github.com/elementalsouls/Claude-OSINT, v2.2). Where a recipe from it would be needed, use equivalent methods only through the allowed tools (web lookups go through the `secure_fetch` MCP tools).
+
 The "how to think" reference for external red-team OSINT and bug-bounty reconnaissance.
 
 | Field | Value |
@@ -9,7 +11,7 @@ The "how to think" reference for external red-team OSINT and bug-bounty reconnai
 | Lines | ~515 |
 | Top-level sections | 19 |
 | Subsections | 12 |
-| Companion skill | [`offensive-osint`](../offensive-osint/) |
+| Companion skill | [`job-posting-techstack`](../job-posting-techstack/) (core pair); `offensive-osint` is upstream only, not included in this fork |
 
 ## When this skill triggers
 
@@ -38,7 +40,7 @@ Highlights:
 - **§8 — Asset graph discipline** with 29 typed asset types across 9 categories + per-asset-type triage rules
 - **§9 — Findings rubric** anchored on examples (CRITICAL → INFO + escalation rules)
 - **§10 — Pivot modes & scale tactics** (scope-sized tactics for <100 vs. large surfaces)
-- **§11 — Companion-skill pointers** — the "what to do here / how in `offensive-osint`" hub: identity-fabric mapping (Entra, Okta, ADFS, Google, SAML, AWS acct-id, M365 deep), API & auth-map, JavaScript deep analysis, mobile & cloud attack surface, WAF/CDN bypass + origin discovery, vulnerability prioritization (CVE × EPSS × KEV), phishing infrastructure
+- **§11 — Companion-skill pointers** — the "what to do here / how in the upstream `offensive-osint`" hub (plus `job-posting-techstack` for careers-page and job-posting tech-stack recon): identity-fabric mapping (Entra, Okta, ADFS, Google, SAML, AWS acct-id, M365 deep), API & auth-map, JavaScript deep analysis, mobile & cloud attack surface, WAF/CDN bypass + origin discovery, vulnerability prioritization (CVE × EPSS × KEV), phishing infrastructure
 - **§12 — Breach × identity correlation** (HudsonRock + HIBP + DeHashed + IntelX → SSO_EXPOSURE finding) + **§12.1 — per-person identity dossier** (PERSON × CREDENTIAL join by email, ranked spear-phish/credential-stuffing target list)
 - **§13 — Specialty OSINT domains** (cryptocurrency, image/chronolocation, threat-actor investigation, people & social)
 - **§15 — Bug bounty submission & responsible disclosure** (HackerOne, Bugcrowd, Intigriti, etc.)

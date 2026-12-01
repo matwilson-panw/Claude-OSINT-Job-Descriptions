@@ -8,7 +8,7 @@ Given just a company name, find its careers page and ATS board, then infer its i
 |---|---|
 | Name | `job-posting-techstack` |
 | Version | 1.0 |
-| Origin | Extracted from `offensive-osint` §42; Wikidata recipe from `org-attack-surface` §7.4; prefix sweep adapted from `offensive-osint` §16.24 |
+| Origin | Extracted from upstream offensive-osint (not included in this fork) §42; Wikidata recipe from `org-attack-surface` §7.4; prefix sweep adapted from upstream offensive-osint §16.24 |
 
 ## When this skill triggers
 

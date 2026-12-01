@@ -9,53 +9,47 @@ Claude Code looks for skills in `~/.claude/skills/` by default.
 ### Method 1: Direct copy
 
 ```bash
-git clone https://github.com/elementalsouls/Claude-OSINT.git
-cd Claude-OSINT
-
-# Optional: populate full SKILL.md content from bundled full-skills (one-time after clone)
-./scripts/sync-skill-content.sh
+git clone https://github.com/matwilson-panw/Claude-OSINT-Job-Descriptions.git
+cd Claude-OSINT-Job-Descriptions
 
 # Copy all 8 skills into your local Claude Code skills directory
 mkdir -p ~/.claude/skills
 cp -r skills/* ~/.claude/skills/
 
 # Or install only the core recon pair (skip the six org-grade depth skills):
-# cp -r skills/osint-methodology skills/offensive-osint ~/.claude/skills/
+# cp -r skills/osint-methodology skills/job-posting-techstack ~/.claude/skills/
 ```
 
 ### Method 2: Symlink (stays in sync with git pull)
 
 ```bash
-git clone https://github.com/elementalsouls/Claude-OSINT.git ~/.local/share/Claude-OSINT
+git clone https://github.com/matwilson-panw/Claude-OSINT-Job-Descriptions.git ~/.local/share/Claude-OSINT-Job-Descriptions
 mkdir -p ~/.claude/skills
 
 # Symlink every skill directory (add/remove names to taste)
-for s in ~/.local/share/Claude-OSINT/skills/*/; do
+for s in ~/.local/share/Claude-OSINT-Job-Descriptions/skills/*/; do
   ln -sf "$s" ~/.claude/skills/"$(basename "$s")"
 done
-
-cd ~/.local/share/Claude-OSINT
-./scripts/sync-skill-content.sh   # one-time
 ```
 
-Then `git -C ~/.local/share/Claude-OSINT pull && ./scripts/sync-skill-content.sh` periodically.
+Then `git -C ~/.local/share/Claude-OSINT-Job-Descriptions pull` periodically.
 
 ### Verify install
 
 Start a new Claude Code session and type:
 
 ```
-What ports should I probe to find Swagger or OpenAPI specs on a webapp?
+Find the careers page for Stripe and tell me what tech stack they use.
 ```
 
-Claude should pull the 28-path Swagger wordlist from the `offensive-osint` skill. If it doesn't, see [troubleshooting](#troubleshooting) below.
+Claude should trigger the `job-posting-techstack` skill and run its lookups through the `secure_fetch` MCP tools. If it doesn't, see [troubleshooting](#troubleshooting) below.
 
 ## Claude.ai (Pro / Team / Enterprise)
 
 1. Open <https://claude.ai>
 2. Create a new Project (or open an existing one).
 3. Click **Add knowledge** → **Files**.
-4. Upload the `SKILL.md` from each skill you want. At minimum the core pair — `skills/osint-methodology/SKILL.md` and `skills/offensive-osint/SKILL.md` — plus any of the six org-grade depth skills (`org-attack-surface`, `email-domain-security`, `exposure-risk-quantification`, `continuous-exposure-monitoring`, `cloud-saas-exposure`, `identity-provider-recon`) relevant to your engagement.
+4. Upload the `SKILL.md` from each skill you want. At minimum the core pair — `skills/osint-methodology/SKILL.md` and `skills/job-posting-techstack/SKILL.md` — plus any of the six org-grade depth skills (`org-attack-surface`, `email-domain-security`, `exposure-risk-quantification`, `continuous-exposure-monitoring`, `cloud-saas-exposure`, `identity-provider-recon`) relevant to your engagement.
 5. (Optional) Also upload `tests/smoke-test-prompts.md` for self-test reference.
 6. Save.
 
@@ -72,8 +66,8 @@ client = Anthropic()
 
 with open("skills/osint-methodology/SKILL.md") as f:
     methodology = f.read()
-with open("skills/offensive-osint/SKILL.md") as f:
-    arsenal = f.read()
+with open("skills/job-posting-techstack/SKILL.md") as f:
+    jobposting = f.read()
 
 system_prompt = f"""You are an OSINT recon assistant for authorized red-team engagements.
 You have access to the skills below and should reference them whenever relevant:
@@ -81,8 +75,8 @@ You have access to the skills below and should reference them whenever relevant:
 === SKILL: osint-methodology ===
 {methodology}
 
-=== SKILL: offensive-osint ===
-{arsenal}
+=== SKILL: job-posting-techstack ===
+{jobposting}
 """
 
 response = client.messages.create(
@@ -112,7 +106,7 @@ Most AI IDEs allow custom system-prompt injection. Use the API method above as a
 
 1. Verify the file is at `~/.claude/skills/<skill-name>/SKILL.md` (not `~/.claude/skills/<skill-name>.md`).
 2. Restart Claude Code.
-3. In a fresh session, ask: *"Do you have access to a skill named offensive-osint?"* — Claude should confirm.
+3. In a fresh session, ask: *"Do you have access to a skill named job-posting-techstack?"* — Claude should confirm.
 4. Check the YAML frontmatter is intact (begins with `---` and ends with `---`).
 
 ### "The skill loads but doesn't trigger on my prompt"
@@ -120,24 +114,12 @@ Most AI IDEs allow custom system-prompt injection. Use the API method above as a
 The skill's `triggers:` list controls auto-activation. If your prompt's wording isn't in the list, Claude may not pull the skill.
 
 - Try rephrasing with a phrase from the SKILL.md `triggers:` list.
-- If your phrasing is a common practitioner term, [open an issue](https://github.com/elementalsouls/Claude-OSINT/issues) to add it.
-
-### "I get the structured-outline SKILL.md, not the full content"
-
-By default we ship structured-outline SKILL.md files (small, fast to load). To get full inline content:
-
-```bash
-cd <repo>
-./scripts/sync-skill-content.sh
-```
-
-This populates `skills/*/SKILL.md` with the full content from `docs/full-skills/*.SKILL.full.md`.
+- If your phrasing is a common practitioner term, [open an issue](https://github.com/matwilson-panw/Claude-OSINT-Job-Descriptions/issues) to add it.
 
 ### "Skill is too large for my model's context"
 
-All 8 skills together are ~10,000 lines / ~320 KB (the core pair alone is ~5,500 / ~150 KB). This fits comfortably in modern Claude context windows (200K+). If you're using an older model with smaller context:
+All 8 skills together are ~5,900 lines / ~350 KB (the core pair alone is ~800 / ~50 KB). This fits comfortably in modern Claude context windows (200K+). If you're using an older model with smaller context:
 
-- Use the structured-outline SKILL.md files (don't run sync-skill-content.sh).
 - Or attach only the skills a task needs — each is self-contained (the core pair for recon, plus whichever org-grade depth skills apply).
 - Or run a model with larger context (Claude Sonnet 4.6+, Opus 4.6+).
 
@@ -147,7 +129,7 @@ Edit `skills/<skill-name>/SKILL.md` directly. Both files are plain Markdown. You
 
 ## Verifying skill version
 
-Each SKILL.md declares `version:` in the YAML frontmatter. Current: `osint-methodology` **2.3**, `offensive-osint` **2.2**, and the six org-grade depth skills **1.0**. Check via:
+Each SKILL.md declares `version:` in the YAML frontmatter. Current: `osint-methodology` **2.3**, `job-posting-techstack` **1.0**, and the six org-grade depth skills **1.0**. Check via:
 
 ```bash
 grep "^version:" skills/*/SKILL.md
@@ -157,7 +139,11 @@ grep "^version:" skills/*/SKILL.md
 
 ```bash
 # Remove every installed skill
-rm -rf ~/.claude/skills/{osint-methodology,offensive-osint,org-attack-surface,email-domain-security,exposure-risk-quantification,continuous-exposure-monitoring,cloud-saas-exposure,identity-provider-recon}
+rm -rf ~/.claude/skills/{osint-methodology,job-posting-techstack,org-attack-surface,email-domain-security,exposure-risk-quantification,continuous-exposure-monitoring,cloud-saas-exposure,identity-provider-recon}
 ```
 
 Or remove the symlinks if you used method 2 above.
+
+## `job-posting-techstack` requires `secure_fetch`
+
+`job-posting-techstack` makes every web lookup through the `secure_fetch` MCP tools (`mcp__mcp-gateway__secure_fetch__fetch` and `mcp__mcp-gateway__secure_fetch__search`). Make sure your MCP gateway exposes them before using the skill; it does not fall back to `curl`, `dig`, `WebFetch` or `WebSearch`.

@@ -60,9 +60,11 @@ triggers:
 
 # Continuous Exposure Monitoring — Loop, Diff, Chatter, Lifecycle
 
+> **Fork note:** `offensive-osint` is not part of this fork. Any `§` reference to it points to the upstream project (https://github.com/elementalsouls/Claude-OSINT, v2.2). Where a recipe from it would be needed, use equivalent methods only through the allowed tools (web lookups go through the `secure_fetch` MCP tools).
+
 > Companion skills: [`osint-methodology`](../osint-methodology/) (the 5-stage pipeline this skill
 > loops — see its §7.2 "ongoing weekly diff" profile, which this skill fills in with concrete
-> mechanics), [`offensive-osint`](../offensive-osint/) (§29 Threat Intel & IOCs — this skill
+> mechanics), `offensive-osint` (upstream, not included in this fork) (§29 Threat Intel & IOCs — this skill
 > **deepens** that section's advisory/IOC-feed directory with the continuous adversary-chatter
 > watch loop and CTI-feed cadence it explicitly lacks; use §29 for indicator enrichment and
 > vulnerability-prioritization data sources, this skill for the standing collection loop),

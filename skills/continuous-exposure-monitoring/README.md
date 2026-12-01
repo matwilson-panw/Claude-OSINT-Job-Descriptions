@@ -1,5 +1,7 @@
 # `continuous-exposure-monitoring` skill
 
+> **Fork note:** `offensive-osint` is not part of this fork. Any `§` reference to it points to the upstream project (https://github.com/elementalsouls/Claude-OSINT, v2.2). Where a recipe from it would be needed, use equivalent methods only through the allowed tools (web lookups go through the `secure_fetch` MCP tools).
+
 The "turn one-shot recon into a program" layer — scheduled re-scan-and-diff loops, adversary CTI/
 chatter monitoring, infrastructure-tracking-over-time, and finding-lifecycle discipline so a client
 gets told about *new* exposure instead of re-reading yesterday's report.
@@ -10,7 +12,7 @@ gets told about *new* exposure instead of re-reading yesterday's report.
 | Version | 1.0 |
 | Lines | ~810 |
 | Top-level sections | 14 (§0–§13) |
-| Companion skills | [`osint-methodology`](../osint-methodology/) (the 5-stage pipeline this skill loops on a schedule), [`offensive-osint`](../offensive-osint/) (§29 Threat Intel & IOCs — this skill deepens the continuous-monitoring/CTI-cadence gap that section explicitly lacks), [`org-attack-surface`](../org-attack-surface/) (the org-first discovery re-run each cycle), [`exposure-risk-quantification`](../exposure-risk-quantification/) (reads this skill's lifecycle suppression state for the FAIR score and `risk_trend`) |
+| Companion skills | [`osint-methodology`](../osint-methodology/) (the 5-stage pipeline this skill loops on a schedule), `offensive-osint` (upstream, not included in this fork) (§29 Threat Intel & IOCs — this skill deepens the continuous-monitoring/CTI-cadence gap that section explicitly lacks), [`org-attack-surface`](../org-attack-surface/) (the org-first discovery re-run each cycle), [`exposure-risk-quantification`](../exposure-risk-quantification/) (reads this skill's lifecycle suppression state for the FAIR score and `risk_trend`) |
 
 ## When this skill triggers
 

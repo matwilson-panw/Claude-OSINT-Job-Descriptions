@@ -17,7 +17,7 @@ triggers:
 
 # Job Posting Tech-Stack Analysis
 
-> Extracted from the `offensive-osint` arsenal (§42). Passive, public-source reconnaissance only. Use for assets you own or have written authorization to assess.
+> Extracted from the upstream `offensive-osint` arsenal (§42; not included in this fork). Passive, public-source reconnaissance only. Use for assets you own or have written authorization to assess.
 
 ## Confidence levels
 

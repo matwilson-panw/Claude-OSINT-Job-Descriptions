@@ -1,5 +1,7 @@
 # `cloud-saas-exposure` skill
 
+> **Fork note:** `offensive-osint` is not part of this fork. Any `§` reference to it points to the upstream project (https://github.com/elementalsouls/Claude-OSINT, v2.2). Where a recipe from it would be needed, use equivalent methods only through the allowed tools (web lookups go through the `secure_fetch` MCP tools).
+
 The "is this actually the client's cloud risk" layer — bucket discovery with an
 ownership-gated severity model, offline AWS-account-ID recovery from a leaked access key,
 dependency-confusion confirmation for npm/PyPI, and passive cloud-native/container/K8s/CI
@@ -11,7 +13,7 @@ control-plane fingerprinting.
 | Version | 1.0 |
 | Lines | ~800 |
 | Top-level sections | 13 (§0–§12) |
-| Companion skills | [`osint-methodology`](../osint-methodology/) (the pipeline this plugs into), [`offensive-osint`](../offensive-osint/) §16.8/§16.17–16.19/§44 (the raw wordlists this skill deepens, not duplicates) |
+| Companion skills | [`osint-methodology`](../osint-methodology/) (the pipeline this plugs into), `offensive-osint` (upstream, not included in this fork) §16.8/§16.17–16.19/§44 (the raw wordlists this skill deepens, not duplicates) |
 
 ## When this skill triggers
 

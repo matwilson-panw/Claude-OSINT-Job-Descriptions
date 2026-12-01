@@ -9,6 +9,22 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Removed — `offensive-osint` (this fork)
+
+- Removed the `offensive-osint` skill (v2.2, ~4,700 lines) from this fork, including `skills/offensive-osint/scripts/secret_scan.py` and `h1_reference.py`. Upstream remains at <https://github.com/elementalsouls/Claude-OSINT>; remaining `offensive-osint` § references inside other skills point there.
+- Removed the `python-helper` job from `.github/workflows/lint.yml` (it validated `secret_scan.py`) and the helper checks from `.claude/skills/run-claude-osint/smoke.sh`; removed `offensive-osint` from `scripts/sync-skill-content.sh`.
+
+### Added — `job-posting-techstack` v1.0
+
+- New standalone skill extracted from `offensive-osint` §42 (Job Posting Tech-Stack Analysis: Lever · Greenhouse · AshbyHQ · Workable, plus LinkedIn, Indeed, Glassdoor, Wellfound, BuiltIn, careers pages).
+- **Careers-page discovery from a company name:** Wikidata SPARQL (`P856`) domain resolution with search fallback and confirmation; careers paths + `robots.txt`/sitemap; careers-only common-prefix sweep (HTTP-based, no DNS tool); search dorks; Wayback CDX fallback; ATS identification and slug rules; ATS JSON endpoints (Greenhouse, Lever, Ashby verified; Workable unverified) with response-size discipline.
+- **`secure_fetch` required:** every web lookup must use the `secure_fetch` MCP tools (`mcp__mcp-gateway__secure_fetch__fetch` / `__search`); no `curl`/`dig`/`WebFetch`/`WebSearch`. Fetched content is treated as untrusted data.
+- The "core pair" is now `osint-methodology` + `job-posting-techstack`; library counts are unchanged (9 skill directories, 8-skill library).
+
+### Changed
+
+- Docs, issue/PR templates, CONTRIBUTING, SECURITY and the `run-claude-osint` driver updated for the above.
+
 ### `offensive-osint` — docs: TGScope in §38
 
 - §38 Telegram & Messaging Intelligence: added TGScope — dates a Telegram channel from its numeric ID (creation-date / age estimate), plus a free search over public channels that matches by meaning in any language.

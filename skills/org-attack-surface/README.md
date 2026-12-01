@@ -1,5 +1,7 @@
 # `org-attack-surface` skill
 
+> **Fork note:** `offensive-osint` is not part of this fork. Any `§` reference to it points to the upstream project (https://github.com/elementalsouls/Claude-OSINT, v2.2). Where a recipe from it would be needed, use equivalent methods only through the allowed tools (web lookups go through the `secure_fetch` MCP tools).
+
 The "start from a company, not a domain" skill — org-first attribution: legal entity → corporate
 family → owned domains → owned netblocks/ASN → live assets, with attribution discipline at every
 hop.
@@ -10,7 +12,7 @@ hop.
 | Version | 1.0 |
 | Lines | ~1,045 |
 | Top-level sections | 15 |
-| Companion skills | [`osint-methodology`](../osint-methodology/) (the pipeline this plugs into), [`offensive-osint`](../offensive-osint/) (the per-host arsenal you run once ownership is confirmed) |
+| Companion skills | [`osint-methodology`](../osint-methodology/) (the pipeline this plugs into), `offensive-osint` (upstream, not included in this fork) (the per-host arsenal you run once ownership is confirmed), [`job-posting-techstack`](../job-posting-techstack/) (entity → domain → careers page → ATS tech-stack profile) |
 
 ## When this skill triggers
 

@@ -6,16 +6,14 @@ How to actually use these skills during an engagement.
 
 | What you want to do | What to type | Skills triggered |
 |---|---|---|
-| Plan an external recon engagement | "Plan a 1-day external recon on acme.com (in-scope BB)" | both |
-| Get probe paths for a specific surface | "What paths should I probe to find Swagger on a webapp?" | arsenal |
-| Triage a discovered asset | "I found a hard-coded JWT in a JS bundle. Walk me through triage." | arsenal |
-| Pivot a finding | "I have an AWS access key. Confirm it's live (read-only) and enumerate scope." | arsenal §23 + §23.12 |
-| Map identity fabric | "Target uses Microsoft 365. Walk me through deep enum." | both |
-| Origin discovery | "Target is behind Cloudflare. How do I find the origin?" | both |
-| Severity assessment | "How serious is `android:debuggable=true` on a prod Android app?" | arsenal §40 |
+| Plan an external recon engagement | "Plan a 1-day external recon on acme.com (in-scope BB)" | methodology |
+| Find a company's careers page | "Find the careers page and ATS board for Acme Industries" | job-posting-techstack |
+| Infer a tech stack from job postings | "Infer Acme's internal tech stack from its job postings" | job-posting-techstack |
+| Map identity fabric | "Target uses Microsoft 365. Walk me through deep enum." | methodology + identity-provider-recon |
+| Origin discovery | "Target is behind Cloudflare. How do I find the origin?" | methodology |
 | Write a client report | "Write the executive summary for an engagement that found 2 CRIT, 5 HIGH, 12 MED" | methodology §16 |
 | Submit a bug bounty report | "Format my finding as a HackerOne report. Finding: unauth POST /api/users on api.example.com" | methodology §15 |
-| Generate phishing shortlist | "Generate phishing-feasibility shortlist for acme.com (authorized)" | both |
+| Generate phishing shortlist | "Generate phishing-feasibility shortlist for acme.com (authorized)" | methodology |
 | Map an org's owned footprint from its legal name | "Map the full owned external footprint of 'Acme Industries Ltd', starting from the legal entity" | org-attack-surface |
 | Get the real email-spoofability verdict | "Is acme.com spoofable? SPF ends in `-all` — I want the header-From verdict" | email-domain-security |
 | Quantify exposure in dollars | "Turn these findings into a 0–100 + A–F risk score, a $ loss range, and a board one-pager" | exposure-risk-quantification |
@@ -74,7 +72,7 @@ You: I have:
 Claude: [pulls §7.1 priority order + §8.2 asset-level triage:
          1. Run breach lookup on the 23 emails first (HudsonRock free tier)
          2. Probe the Entra tenant via identity-provider-recon §7 (tenant) + §11
-            (pre-auth user-enum oracle); GitHub org via arsenal §16.20 + §19 dorks
+            (pre-auth user-enum oracle); GitHub org via a manual GitHub-org dork pass
          3. Triage subdomains: dev.* + api.* first (lower defenses + higher API surface)
          4. Defer www/blog to later pass]
 ```
@@ -84,8 +82,8 @@ Claude: [pulls §7.1 priority order + §8.2 asset-level triage:
 ```
 You: I found AKIA1234567890EXAMPLE in a public GitHub gist. What now?
 
-Claude: [pulls §17 catalog (CRITICAL severity), §6.3 validator discipline,
-         §23.2 read-only AWS validator, §23.12 post-discovery IAM enum]
+Claude: [pulls methodology §6.3 validator discipline + severity rubric (CRITICAL),
+         and cloud-saas-exposure for offline account-ID recovery]
 
          1. Validate read-only via boto3 sts:GetCallerIdentity (detectability:
             medium — logs to CloudTrail).
@@ -99,6 +97,21 @@ Claude: [pulls §17 catalog (CRITICAL severity), §6.3 validator discipline,
             API call needed); document with methodology §16 report card;
             risk-translate via §16.
          6. Disclose: AWS abuse + GitHub secret scanning (§15).
+```
+
+### Job-posting / careers-page workflow
+
+```
+You: Find Acme Industries' careers page and tell me what tech they run.
+
+Claude: [job-posting-techstack — every lookup goes through the secure_fetch MCP
+         tools (no curl/dig/WebFetch):
+         1. Resolve the domain: Wikidata SPARQL (P856) → search fallback → confirm homepage
+         2. Find careers page: /careers, /jobs, robots.txt + sitemap → careers./jobs. prefix sweep
+            → search dorks → Wayback CDX
+         3. Identify ATS (Greenhouse / Lever / Ashby / Workable) from apply links
+         4. Pull postings from the ATS JSON endpoint (ask before raising size limits)
+         5. Emit Tech_inferred entries (TENTATIVE) + a tech-stack profile]
 ```
 
 ### Reporting workflow
@@ -124,7 +137,7 @@ Add "show which sections you're using" to your prompt. Claude will cite §s, whi
 
 ```
 You: How do I find an origin behind Cloudflare? Show which sections you're using.
-Claude: [pulls methodology §11 (WAF/CDN-bypass pointer) + arsenal §16.15, cites both, walks through the techniques]
+Claude: [pulls methodology §11 (WAF/CDN-bypass pointer), cites it, walks through the techniques]
 ```
 
 ### Iterate on the asset graph
@@ -157,7 +170,7 @@ Claude: [pulls §6.4 detection-aware probing, walks through back-off ladder]
 
 The skills assume you have standard recon tools available (subfinder, httpx, nuclei, etc.). They don't run anything — they tell you *what* to run. Combine with:
 
-- Your tooling (see `offensive-osint` §46 for install one-liners).
+- Your own tooling and install one-liners (subfinder, httpx, nuclei, etc.).
 - A note-taking system (Hunchly, Obsidian, etc.).
 - An asset-graph store (your own platform / spreadsheet / DB).
 - A reporting platform (HackerOne, Bugcrowd, custom).
@@ -167,14 +180,11 @@ The skills assume you have standard recon tools available (subfinder, httpx, nuc
 - ❌ Asking Claude to *execute* probes. Claude doesn't have access to your network. It tells you what to run; you run it.
 - ❌ Pasting real PII / credentials / breach corpus content into the prompt. Use placeholder data.
 - ❌ Skipping the scope check. If the engagement isn't authorized, Claude shouldn't (and won't) help with active probing.
-- ❌ Treating Claude's output as ground truth without verification. Always validate against the §17 catalog (regex match), §40 severity matrix (worked examples), and your own engagement context.
+- ❌ Treating Claude's output as ground truth without verification. Always validate against the methodology findings rubric and your own engagement context.
 - ❌ Ignoring confidence levels. TENTATIVE findings are TENTATIVE. Use §2.1 to upgrade.
 
 ## Examples directory
 
 See [`../examples/`](../examples/) for end-to-end walkthroughs:
 
-- `01-quick-recon.md` — 1-hour rapid recon
-- `02-bug-bounty-workflow.md` — full HackerOne engagement
-- `03-identity-fabric-mapping.md` — M365 deep enum
-- `04-secret-hunting.md` — leaked-credential workflow
+- `01-job-posting-techstack.md` — company name → careers page → ATS → tech-stack profile (all lookups via `secure_fetch`)

@@ -4,18 +4,20 @@
 
 The library has eight skills in two layers.
 
-**Layer 1 — the core recon pair.** Deliberately split into **methodology** ("how to think") and **arsenal** ("what to reach for"), reflecting two different mental modes practitioners use:
+**Layer 1 — the core recon pair.** Split into **methodology** ("how to think") and **job-posting-techstack** ("one focused technique, end to end"), reflecting two different mental modes:
 
 - **Methodology mode** — "I have a target. How do I approach this?" → strategic + procedural.
-- **Arsenal mode** — "I need a Swagger probe path / secret regex / curl one-liner." → tactical + reference.
+- **Technique mode** — "I have a company name. Find its careers page and infer its tech stack." → tactical + runnable.
 
-A single mega-skill of ~10,000 lines would have noisier triggering and worse retrieval. Splitting by mode-of-use lets each skill keep a tight, distinct trigger vocabulary.
+> **Fork note.** The upstream project ([elementalsouls/Claude-OSINT](https://github.com/elementalsouls/Claude-OSINT), v2.2) shipped a ~4,500-line `offensive-osint` "arsenal" skill as the second core skill. This fork removed it and extracted one capability — job-posting tech-stack analysis (originally arsenal §42) — into `job-posting-techstack`. Remaining `offensive-osint` § references inside other skills point at the upstream project, not at a file in this repo.
+
+Keeping each skill small and distinct lets each keep a tight trigger vocabulary and better retrieval.
 
 ```mermaid
 flowchart TD
-    U["USER ASKS:<br/><i>'How do I find an origin behind Cloudflare?'</i>"]
-    M["📘 methodology §11<br/>technique pointer + confidence rules"]
-    A["🛠️ arsenal §16.15<br/>actual curl commands"]
+    U["USER ASKS:<br/><i>'What tech stack does Acme run?'</i>"]
+    M["📘 methodology<br/>confidence rules + asset graph"]
+    A["🛠️ job-posting-techstack<br/>careers page → ATS → tech profile"]
     O["✅ Composed answer"]
     U --> M
     U --> A
@@ -27,7 +29,7 @@ flowchart TD
     style O fill:#14532d,color:#dcfce7
 ```
 
-> Most prompts pull both. They're complementary, not overlapping.
+> Job-posting prompts pull both. They're complementary, not overlapping. All web lookups in `job-posting-techstack` go through the `secure_fetch` MCP tools (`mcp__mcp-gateway__secure_fetch__fetch` / `__search`).
 
 **Layer 2 — six organization-grade depth skills.** Each is a self-contained `version: 1.0` skill that goes deep on one enterprise attack-surface problem the core pair only points at: `org-attack-surface` (legal entity → owned footprint), `email-domain-security` (spoofability verdict + SPF supply chain), `exposure-risk-quantification` (FAIR $ risk score), `continuous-exposure-monitoring` (re-scan/diff + CTI chatter), `cloud-saas-exposure` (buckets / AWS account-ID / dependency confusion), and `identity-provider-recon` (tenant/federation + user-enum oracle).
 
@@ -35,7 +37,7 @@ They follow the same design contract as the core pair — the confidence / sever
 
 ```mermaid
 flowchart LR
-    Core["🎯 Core recon pair<br/>methodology + arsenal"]
+    Core["🎯 Core recon pair<br/>methodology + job-posting-techstack"]
     Depth["🏢 Org-grade depth<br/>6 skills"]
     Core -->|discovers assets / findings| Depth
     Depth -->|attribution · risk $ · monitoring · deep enum| Out["✅ Enterprise-grade output"]
@@ -81,7 +83,7 @@ flowchart TD
     style INFO fill:#475569,color:#fff
 ```
 
-The arsenal severity matrix (§40) provides 80+ worked examples for triage. Escalation rules cover special cases (HSTS missing on `/login` → MED→HIGH, etc.).
+The methodology findings rubric defines the severity levels (the upstream `offensive-osint` §40 severity matrix is not included in this fork). Escalation rules cover special cases (HSTS missing on `/login` → MED→HIGH, etc.).
 
 ## Detectability model
 
@@ -215,7 +217,7 @@ Semantic versioning. The `version:` field in YAML frontmatter is authoritative.
 - **MINOR** — new sections, new techniques, expanded catalogs.
 - **PATCH** — typo fixes, link updates, severity-tier corrections.
 
-Current: `osint-methodology` **2.3**, `offensive-osint` **2.2**, and the six org-grade depth skills **1.0**.
+Current: `osint-methodology` **2.3**, `job-posting-techstack` **1.0**, and the six org-grade depth skills **1.0**.
 
 ## Renumbering policy
 

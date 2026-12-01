@@ -60,6 +60,8 @@ triggers:
 
 # OSINT Methodology — External Red-Team Edition
 
+> **Fork note:** `offensive-osint` is not part of this fork. Any `§` reference to it points to the upstream project (https://github.com/elementalsouls/Claude-OSINT, v2.2). Where a recipe from it would be needed, use equivalent methods only through the allowed tools (web lookups go through the `secure_fetch` MCP tools).
+
 ## 0. When to Use / When NOT
 
 **Use this skill when:** planning or executing authorized external recon (red team, bug bounty, ASM); mapping an org's attack surface; investigating a person/entity/threat-actor; producing client deliverables.
@@ -347,7 +349,9 @@ Every asset carries: `type`, `key` (typed dedup id), `value`, `sources[]`, `conf
 
 ## 11. Implementation: Companion Skill Pointers
 
-The following modules have full implementation detail — probe paths, wordlists, curl one-liners, regexes, and scoring rubrics — in `offensive-osint`. This skill defines *what to do*; that skill defines *how to do it*.
+The following modules have full implementation detail — probe paths, wordlists, curl one-liners, regexes, and scoring rubrics — in the upstream `offensive-osint` skill (not included in this fork). This skill defines *what to do*; that skill defines *how to do it*.
+
+**Core pair in this fork:** `osint-methodology` (how to think) + [`job-posting-techstack`](../job-posting-techstack/) (careers page → ATS → tech-stack profile; all lookups via `secure_fetch`). For careers-page or job-posting tech-stack recon, use `job-posting-techstack`.
 
 **Identity Fabric Mapping** (`offensive-osint` §22) — Microsoft Entra (OIDC metadata, getuserrealm.srf, GetCredentialType), Okta (slug derivation, /api/v1/authn), ADFS, Google Workspace, generic OIDC (Auth0/Keycloak/Ping/OneLogin/Duo), SAML metadata (5 paths), AWS account-ID extraction, M365 deep surface (Teams federation, SharePoint, OneDrive, OAuth client_id, device-code phishing check, Power Platform).
 

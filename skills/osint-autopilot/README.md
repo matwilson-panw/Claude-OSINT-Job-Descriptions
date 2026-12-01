@@ -1,11 +1,13 @@
 # `osint-autopilot` skill
 
+> **Fork note:** `offensive-osint` is not part of this fork. Any `§` reference to it points to the upstream project (https://github.com/elementalsouls/Claude-OSINT, v2.2). Where a recipe from it would be needed, use equivalent methods only through the allowed tools (web lookups go through the `secure_fetch` MCP tools).
+
 End-to-end external OSINT engagement autopilot. Runs the full `osint-methodology` pipeline to completion in **one** invocation and hands back a consolidated Excel workbook — instead of a thin passive first pass that has to be pushed for more.
 
 | Field | Value |
 |---|---|
 | Name | `osint-autopilot` |
-| Companion skills | [`osint-methodology`](../osint-methodology/) · [`offensive-osint`](../offensive-osint/) |
+| Companion skills | [`osint-methodology`](../osint-methodology/) · [`job-posting-techstack`](../job-posting-techstack/) · `offensive-osint` (upstream, not included in this fork) |
 | Output | `~/Research/engagements/<domain>/<domain>-osint-consolidated.xlsx` + evidence tree |
 | Stops only for | Stage 6 (active exploitation) arming · out-of-scope sibling assets |
 

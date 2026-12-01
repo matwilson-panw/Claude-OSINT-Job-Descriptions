@@ -59,6 +59,8 @@ triggers:
 
 # Cloud & SaaS Exposure — Buckets, Offline AWS Account-ID Recovery, Dependency Confusion, and Cloud-Native/K8s Fingerprinting
 
+> **Fork note:** `offensive-osint` is not part of this fork. Any `§` reference to it points to the upstream project (https://github.com/elementalsouls/Claude-OSINT, v2.2). Where a recipe from it would be needed, use equivalent methods only through the allowed tools (web lookups go through the `secure_fetch` MCP tools).
+
 > Companion skills: `osint-methodology` (the pipeline this plugs into — Stage 2 asset
 > expansion, Stage 4 exposure analysis, Stage 5 supply-chain confirmation). `offensive-osint`
 > §16.8 (bucket-permutation raw wordlist), §16.17 (cloud-native URL pattern table), §16.18–

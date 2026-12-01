@@ -11,7 +11,7 @@ skills/ and checks every doc that asserts one.
 Count model (derived from disk, not hardcoded):
   total   = every skills/<name>/ directory
   library = total minus the wrapper (osint-autopilot) — the marketed "N-skill library"
-  depth   = library minus the two core skills (osint-methodology, offensive-osint)
+  depth   = library minus the two core skills (osint-methodology, job-posting-techstack)
   core    = 2
 
 Docs write these as digits ("8 skills") or words ("eight skills") — both handled.
@@ -26,7 +26,7 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKILLS_DIR = os.path.join(REPO, "skills")
 
 WRAPPER = {"osint-autopilot"}
-CORE = {"osint-methodology"}
+CORE = {"osint-methodology", "job-posting-techstack"}
 WORDS = {"two": 2, "six": 6, "eight": 8, "nine": 9, "thirteen": 13}
 
 
@@ -60,10 +60,10 @@ CHECKS = [
     ("CHANGELOG.md", r"2-skill recon pair to an \*\*(\w+)-skill\*\*", "library", "CHANGELOG lift line"),
     ("CHANGELOG.md", r"for the (\w+)-skill library", "library", "CHANGELOG docs-updated line"),
     ("README.md", r"The (\w+) skills that lift", "depth", "README depth section"),
-    ("README.md", r"(\w+) skills, thirteen capability domains", "library", "README capability intro"),
+    ("README.md", r"(\w+) skills — the core pair", "library", "README capability intro"),
     ("README.md", r"Install all (\w+) skills", "library", "README install comment"),
     ("README.md", r"All (\w+) skills include a soft scope-check", "library", "README posture line"),
-    ("docs/coverage.md", r"\(56 prompts, (\d+) skills\)", "library", "coverage table row"),
+    ("docs/coverage.md", r"\(44 prompts, (\d+) skills\)", "library", "coverage table row"),
     ("docs/installation.md", r"Copy all (\w+) skills", "library", "installation copy comment"),
     ("docs/installation.md", r"All (\w+) skills together", "library", "installation context line"),
 ]

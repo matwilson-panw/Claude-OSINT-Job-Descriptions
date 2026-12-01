@@ -1,6 +1,6 @@
 ---
-name: New technique / vendor / pattern
-about: Add a new vendor product fingerprint, secret pattern, dork, or wordlist entry
+name: New technique / ATS source
+about: Add a new ATS / job-board source, careers-page discovery step, or tech-stack extraction heuristic
 title: '[NEW] '
 labels: enhancement, technique
 assignees: ''
@@ -8,54 +8,44 @@ assignees: ''
 
 ## Type of addition
 
-- [ ] Vendor product fingerprint (target arsenal §16.16)
-- [ ] Secret pattern (target arsenal §17)
-- [ ] Dork template (target arsenal §18)
-- [ ] Wordlist entry (target arsenal §16.x)
-- [ ] Cloud-native service fingerprint (target arsenal §16.17)
-- [ ] Identity-fabric endpoint (target arsenal §22 or methodology §11)
-- [ ] Validator (target arsenal §23)
-- [ ] Attack-path hint template (target arsenal §39)
-- [ ] Severity-matrix worked example (target arsenal §40)
+- [ ] ATS / job-board source (URL pattern + public JSON endpoint) for `job-posting-techstack`
+- [ ] Careers-page discovery step (path, subdomain prefix, search dork, domain-resolution heuristic)
+- [ ] Tech-stack extraction heuristic (vendor/product → category mapping, codename pattern)
+- [ ] Identity-fabric endpoint (target methodology §11)
 - [ ] Other: ___________
+
+> Fingerprints, secret patterns, dorks, wordlists and validators belonged to the upstream `offensive-osint` skill, which this fork removed — submit those at <https://github.com/elementalsouls/Claude-OSINT>.
 
 ## Concrete addition
 
 Paste the exact content to add. Examples:
 
-**For a vendor fingerprint:**
+**For an ATS source:**
 
 ```
-| Vendor | Fingerprint paths | Notes |
-|---|---|---|
-| **<Product Name>** | `/path/to/version-disclosure`, `/api/v1/info` | CVE-XXXX-XXXX (KEV-listed). |
+| Platform | Board URL | JSON endpoint | Verified via secure_fetch? |
+|---|---|---|---|
+| <ATS> | `https://jobs.example.com/<slug>` | `https://api.example.com/v1/<slug>/jobs` | yes/no |
 ```
 
-**For a secret pattern:**
+**For a careers-page discovery step:**
 
 ```
-| <#> | <Pattern Name> | `<regex>` | <SEVERITY> | <category> |
-```
-
-**For a dork:**
-
-```
-site:{domain} <dork-content>
+https://careers.<domain>/    # prefix: careers
 ```
 
 ## Validation
 
-- [ ] Tested against a real (authorized) target — does the fingerprint actually work?
-- [ ] False-positive rate considered? (For regex patterns.)
-- [ ] CVE associations included where relevant?
+- [ ] Tested through the `secure_fetch` MCP tools against a real public target — does it actually work?
+- [ ] Response size / truncation behavior noted?
 
 ## Source / attribution
 
-Where did you find this? (Vendor docs, CVE advisory, your own research, etc.)
+Where did you find this? (Vendor docs, your own research, etc.)
 
-## Severity / detectability proposal
+## Confidence / detectability proposal
 
-What severity should findings of this pattern carry? What's the detectability?
+What confidence level should findings from this source carry? What's the detectability?
 
 ## Self-test prompt
 
