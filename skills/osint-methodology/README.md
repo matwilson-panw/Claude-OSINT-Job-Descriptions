@@ -32,7 +32,7 @@ Full trigger list in the SKILL.md frontmatter.
 
 ## What's in it
 
-See the parent [README's Skill Index](../../README.md#skill-index) for the full §-by-§ breakdown.
+See the parent [README](../../README.md) for the skill list.
 
 Highlights:
 
