@@ -17,7 +17,6 @@ REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 # Mapping: full-skills source → SKILL.md destination
 SKILLS=(
   "osint-methodology"
-  "offensive-osint"
 )
 
 FORCE=false

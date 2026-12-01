@@ -26,7 +26,7 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKILLS_DIR = os.path.join(REPO, "skills")
 
 WRAPPER = {"osint-autopilot"}
-CORE = {"osint-methodology", "offensive-osint"}
+CORE = {"osint-methodology"}
 WORDS = {"two": 2, "six": 6, "eight": 8, "nine": 9, "thirteen": 13}
 
 
